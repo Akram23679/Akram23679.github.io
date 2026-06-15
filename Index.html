@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<script>
+  // Set theme before paint to avoid a flash. Storage wrapped so it never breaks.
+  (function(){
+    var t;
+    try { t = localStorage.getItem('theme'); } catch(e){}
+    if(!t){
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Akram Ali — Applied ML & Mobile Engineer</title>
+<meta name="description" content="Akram Ali builds machine learning into mobile apps — real-time, on-device ML inside Flutter apps." />
+
+<!-- ============================================================
+     EDIT BEFORE PUBLISHING:
+     1. Email  -> search "your-email@example.com" and replace it
+     2. City   -> search "India" in the hero/spec strip if you want a city
+     3. Links  -> GitHub username is set to "Akram23679"; check repo names
+     ============================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --paper:#F6F5F1;
+    --card:#FFFFFF;
+    --ink:#15171C;
+    --ink-soft:#43464E;
+    --muted:#8A8D95;
+    --line:#E4E2DA;
+    --accent:#1F3BFF;
+    --accent-ink:#1430C9;
+    --live:#00A86B;
+
+    --display:'Space Grotesk', sans-serif;
+    --body:'IBM Plex Sans', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+
+    --maxw:1080px;
+    --pad:clamp(1.25rem, 5vw, 3rem);
+    --pulse:0,168,107;
+  }
+
+  html[data-theme="dark"]{
+    --paper:#0B0D13;
+    --card:#13161F;
+    --ink:#ECEDF1;
+    --ink-soft:#AEB2BD;
+    --muted:#6E727D;
+    --line:#242833;
+    --accent:#6173FF;
+    --accent-ink:#8A97FF;
+    --live:#2ED39A;
+    --pulse:46,211,154;
+  }
+
+  html{color-scheme:light;}
+  html[data-theme="dark"]{color-scheme:dark;}
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad);}
+
+  /* ---------- spec strip motif ---------- */
+  .spec{
+    font-family:var(--mono);
+    font-size:.74rem;
+    letter-spacing:.02em;
+    color:var(--muted);
+    text-transform:uppercase;
+  }
+  .spec b{color:var(--ink-soft);font-weight:500;}
+  .spec .sep{opacity:.45;margin:0 .55rem;}
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:.74rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--accent);
+  }
+
+  /* ---------- top bar ---------- */
+  header.bar{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar-inner{display:flex;align-items:center;justify-content:space-between;height:60px;}
+  .brand{font-family:var(--mono);font-size:.82rem;letter-spacing:.04em;font-weight:500;}
+  .brand span{color:var(--accent);}
+  nav.links{display:flex;gap:1.6rem;}
+  nav.links a{font-family:var(--mono);font-size:.8rem;color:var(--ink-soft);transition:color .15s;}
+  nav.links a:hover{color:var(--accent);}
+
+  /* ---------- hero ---------- */
+  .hero{padding:clamp(3.5rem,9vw,7rem) 0 clamp(2.5rem,6vw,4rem);}
+  .pill{
+    display:inline-flex;align-items:center;gap:.5rem;
+    font-family:var(--mono);font-size:.74rem;letter-spacing:.04em;
+    color:var(--ink-soft);
+    border:1px solid var(--line);background:var(--card);
+    padding:.4rem .8rem;border-radius:100px;margin-bottom:1.8rem;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--live);box-shadow:0 0 0 0 rgba(var(--pulse),.5);animation:pulse 2.4s infinite;}
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(var(--pulse),.45);}
+    70%{box-shadow:0 0 0 7px rgba(var(--pulse),0);}
+    100%{box-shadow:0 0 0 0 rgba(var(--pulse),0);}
+  }
+
+  /* ---------- theme toggle ---------- */
+  .theme-toggle{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:38px;height:38px;border-radius:9px;
+    border:1px solid var(--line);background:var(--card);color:var(--ink-soft);
+    cursor:pointer;transition:border-color .15s,color .15s,transform .12s;
+    font-family:var(--mono);
+  }
+  .theme-toggle:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px);}
+  .theme-toggle svg{width:17px;height:17px;}
+  .theme-toggle .moon{display:none;}
+  html[data-theme="dark"] .theme-toggle .sun{display:none;}
+  html[data-theme="dark"] .theme-toggle .moon{display:block;}
+  .bar-right{display:flex;align-items:center;gap:1.2rem;}
+
+  h1.thesis{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(2.5rem,7.2vw,5.4rem);
+    line-height:1.02;
+    letter-spacing:-.025em;
+    margin:0 0 1.4rem;
+    max-width:16ch;
+  }
+  h1.thesis em{font-style:normal;color:var(--accent);}
+  .lede{
+    font-size:clamp(1.05rem,2vw,1.28rem);
+    color:var(--ink-soft);
+    max-width:54ch;
+    margin:0 0 2.2rem;
+  }
+  .cta-row{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:2.6rem;}
+  .btn{
+    font-family:var(--mono);font-size:.82rem;letter-spacing:.02em;
+    padding:.7rem 1.2rem;border-radius:8px;border:1px solid var(--ink);
+    transition:transform .12s ease, background .15s, color .15s, border-color .15s;
+    display:inline-flex;align-items:center;gap:.5rem;
+  }
+  .btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+  .btn.primary:hover{background:var(--accent);border-color:var(--accent);transform:translateY(-2px);}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line);}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
+
+  .hero-spec{border-top:1px solid var(--line);padding-top:1.3rem;}
+
+  /* ---------- sections ---------- */
+  section{padding:clamp(3rem,7vw,5.5rem) 0;}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:2.2rem;flex-wrap:wrap;}
+  .sec-head h2{
+    font-family:var(--display);font-weight:600;
+    font-size:clamp(1.5rem,3.2vw,2.1rem);letter-spacing:-.02em;margin:.5rem 0 0;
+  }
+
+  /* ---------- featured project ---------- */
+  .featured{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:clamp(1.6rem,4vw,2.6rem);margin-bottom:1.5rem;
+    display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;
+    transition:border-color .15s, box-shadow .2s;
+  }
+  .featured:hover{border-color:var(--accent);box-shadow:0 14px 40px -22px rgba(31,59,255,.35);}
+  .tag-flag{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);}
+  .featured h3{font-family:var(--display);font-weight:600;font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.02em;margin:.7rem 0 .8rem;}
+  .featured p{color:var(--ink-soft);margin:0 0 1.4rem;}
+  .stack{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.4rem;}
+  .chip{font-family:var(--mono);font-size:.72rem;color:var(--ink-soft);background:var(--paper);border:1px solid var(--line);padding:.28rem .6rem;border-radius:6px;}
+  .arrow{font-family:var(--mono);font-size:.82rem;color:var(--accent);display:inline-flex;align-items:center;gap:.45rem;}
+  .arrow .a{transition:transform .15s;}
+  .featured:hover .arrow .a,.proj:hover .arrow .a{transform:translateX(4px);}
+
+  /* a quiet on-theme visual: a "viewfinder" frame for the flagship */
+  .viewfinder{
+    aspect-ratio:4/5;border-radius:12px;background:
+      linear-gradient(135deg,#11131a 0%,#1a1f3a 60%,#23306b 100%);
+    position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;
+  }
+  .viewfinder .corner{position:absolute;width:26px;height:26px;border:2px solid rgba(255,255,255,.55);}
+  .viewfinder .tl{top:14px;left:14px;border-right:0;border-bottom:0;}
+  .viewfinder .tr{top:14px;right:14px;border-left:0;border-bottom:0;}
+  .viewfinder .bl{bottom:14px;left:14px;border-right:0;border-top:0;}
+  .viewfinder .br{bottom:14px;right:14px;border-left:0;border-top:0;}
+  .viewfinder .scan{position:absolute;left:0;right:0;height:2px;background:rgba(120,150,255,.7);box-shadow:0 0 12px rgba(120,150,255,.8);animation:scan 3.2s ease-in-out infinite;}
+  @keyframes scan{0%,100%{top:18%;}50%{top:82%;}}
+  .viewfinder .read{font-family:var(--mono);color:#cdd6ff;text-align:center;}
+  .viewfinder .read .big{font-size:2.6rem;font-weight:500;letter-spacing:.1em;}
+  .viewfinder .read .small{font-size:.7rem;letter-spacing:.18em;opacity:.7;margin-top:.4rem;text-transform:uppercase;}
+
+  /* ---------- project grid ---------- */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem;}
+  .proj{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:1.5rem 1.5rem 1.3rem;display:flex;flex-direction:column;
+    transition:transform .14s ease, border-color .15s, box-shadow .2s;
+  }
+  .proj:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 14px 36px -24px rgba(0,0,0,.4);}
+  .proj h3{font-family:var(--display);font-weight:600;font-size:1.18rem;letter-spacing:-.01em;margin:0 0 .5rem;}
+  .proj p{color:var(--ink-soft);font-size:.94rem;margin:0 0 1.1rem;flex:1;}
+  .proj .stack{margin-bottom:1.1rem;}
+
+  /* ---------- skills ---------- */
+  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;}
+  .skill-col h4{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 .9rem;font-weight:500;}
+  .skill-col ul{list-style:none;margin:0;padding:0;}
+  .skill-col li{font-size:.96rem;color:var(--ink-soft);padding:.32rem 0;border-bottom:1px solid var(--line);}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;}
+  .about p{color:var(--ink-soft);margin-top:0;}
+  .edu-item{padding:1.1rem 0;border-top:1px solid var(--line);}
+  .edu-item:first-child{border-top:0;}
+  .edu-item .role{font-family:var(--display);font-weight:600;font-size:1.05rem;}
+  .edu-item .meta{font-family:var(--mono);font-size:.76rem;color:var(--muted);margin-top:.25rem;}
+
+  /* ---------- contact / footer ---------- */
+  .contact{text-align:center;border-top:1px solid var(--line);}
+  .contact h2{font-family:var(--display);font-weight:600;font-size:clamp(1.8rem,4.5vw,3rem);letter-spacing:-.025em;margin:.6rem 0 1.4rem;max-width:18ch;margin-left:auto;margin-right:auto;}
+  .contact .cta-row{justify-content:center;}
+  footer{border-top:1px solid var(--line);padding:2rem 0;}
+  .foot-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+  .foot-inner .spec{font-size:.72rem;}
+
+  /* ---------- entrance ---------- */
+  .fade{animation:rise .7s cubic-bezier(.2,.7,.2,1) both;}
+  .d1{animation-delay:.05s;} .d2{animation-delay:.13s;} .d3{animation-delay:.21s;} .d4{animation-delay:.29s;} .d5{animation-delay:.37s;}
+  @keyframes rise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px;}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:820px){
+    nav.links{display:none;}
+    .featured{grid-template-columns:1fr;}
+    .viewfinder{order:-1;aspect-ratio:16/10;}
+    .grid{grid-template-columns:1fr;}
+    .skills-grid{grid-template-columns:1fr;gap:1.8rem;}
+    .about-grid{grid-template-columns:1fr;gap:1.6rem;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;scroll-behavior:auto !important;}
+    .btn:hover,.proj:hover{transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-inner">
+    <a class="brand" href="#top">AKRAM ALI<span>.</span></a>
+    <div class="bar-right">
+      <nav class="links">
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="pill fade d1"><span class="dot"></span> Open to internships &amp; roles</span>
+    <p class="eyebrow fade d1">Akram Ali — Applied ML &amp; Mobile Engineer</p>
+    <h1 class="thesis fade d2">I build <em>machine learning</em> into mobile apps.</h1>
+    <p class="lede fade d3">B.Tech CSE engineer shipping real-time, on-device ML inside Flutter apps — from camera-based sign-language recognition to sensor-driven health tracking. I take models out of the notebook and put them in people's hands.</p>
+    <div class="cta-row fade d4">
+      <a class="btn primary" href="#work">View work →</a>
+      <a class="btn ghost" href="https://github.com/Akram23679" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/akram-ali-7568ak/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="hero-spec fade d5">
+      <p class="spec">
+        <b>Role</b> ML + Mobile <span class="sep">·</span>
+        <b>Stack</b> Flutter · TensorFlow · OpenCV <span class="sep">·</span>
+        <b>Based</b> India <span class="sep">·</span>
+        <b>Focus</b> On-device inference
+      </p>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Selected work</p>
+        <h2>Things I've shipped</h2>
+      </div>
+      <p class="spec"><b>06</b> projects <span class="sep">·</span> <b>1</b> flagship</p>
+    </div>
+
+    <!-- FEATURED -->
+    <a class="featured" href="https://github.com/Akram23679/Sign-Language-Regression-Flutter" target="_blank" rel="noopener">
+      <div>
+        <span class="tag-flag">★ Flagship</span>
+        <h3>Sign Language Recognition</h3>
+        <p>A real-time sign-language recognition app. A CNN trained in Keras runs on the phone's camera feed via TensorFlow Lite, classifying hand gestures live and on-device — the full pipeline from training to deployed mobile inference.</p>
+        <div class="stack">
+          <span class="chip">Flutter</span>
+          <span class="chip">TensorFlow Lite</span>
+          <span class="chip">Keras / CNN</span>
+          <span class="chip">OpenCV</span>
+        </div>
+        <span class="arrow">View on GitHub <span class="a">→</span></span>
+      </div>
+      <div class="viewfinder" aria-hidden="true">
+        <span class="corner tl"></span><span class="corner tr"></span>
+        <span class="corner bl"></span><span class="corner br"></span>
+        <span class="scan"></span>
+        <span class="read"><span class="big">A</span><span class="small">live · 0.98 conf</span></span>
+      </div>
+    </a>
+
+    <!-- GRID -->
+    <div class="grid">
+
+      <a class="proj" href="https://github.com/Akram23679/Pulse-Health-Fitness-App" target="_blank" rel="noopener">
+        <h3>Pulse — Health &amp; Fitness</h3>
+        <p>An offline health tracker that uses the phone's own sensors: real step counting, overnight sleep analysis from the accelerometer, live workout timers, and hydration tracking.</p>
+        <div class="stack"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Sensors</span></div>
+        <span class="arrow">GitHub <span class="a">→</span></span>
+      </a>
+
+      <a class="proj" href="https://github.com/Akram23679/Restora-Medication-Management" target="_blank" rel="noopener">
+        <h3>Restora — Medication Tracker</h3>
+        <p>A medication and wellness tracker that turns a daily routine into a habit. Reminders, supplement logging, and streaks to help people stay consistent with their health.</p>
+        <div class="stack"><span class="chip">Flutter</span><span class="chip">Dart</span></div>
+        <span class="arrow">GitHub <span class="a">→</span></span>
+      </a>
+
+      <a class="proj" href="https://github.com/Akram23679/TooDo" target="_blank" rel="noopener">
+        <h3>TooDo — Task Manager</h3>
+        <p>A clean, fully offline task manager for iOS and Android. Seven screens, no ads, no backend — priorities, due dates, reminders, calendar and search, built entirely in Flutter.</p>
+        <div class="stack"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Offline-first</span></div>
+        <span class="arrow">GitHub <span class="a">→</span></span>
+      </a>
+
+      <a class="proj" href="https://github.com/Akram23679/FinTrack" target="_blank" rel="noopener">
+        <h3>FinTrack — Expense Tracker</h3>
+        <p>A personal finance app for tracking spending and staying on budget, built with a clean Flutter UI and local-first data.</p>
+        <div class="stack"><span class="chip">Flutter</span><span class="chip">Dart</span></div>
+        <span class="arrow">GitHub <span class="a">→</span></span>
+      </a>
+
+      <a class="proj" href="https://github.com/Akram23679/MNIST-Digit-Classification-with-Neural-Network" target="_blank" rel="noopener">
+        <h3>MNIST Digit Classifier</h3>
+        <p>A neural network for handwritten-digit recognition — building the fundamentals of image classification and model training from the ground up in TensorFlow.</p>
+        <div class="stack"><span class="chip">Python</span><span class="chip">TensorFlow</span><span class="chip">Jupyter</span></div>
+        <span class="arrow">GitHub <span class="a">→</span></span>
+      </a>
+
+      <a class="proj" href="https://github.com/Akram23679/Image-Classification-CNN" target="_blank" rel="noopener">
+        <h3>Image Classification (CNN)</h3>
+        <p>A convolutional neural network for image classification, covering data preprocessing, model architecture, and evaluation — the groundwork behind the on-device vision projects.</p>
+        <div class="stack"><span class="chip">Python</span><span class="chip">CNN</span><span class="chip">Keras</span></div>
+        <span class="arrow">GitHub <span class="a">→</span></span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Toolkit</p>
+        <h2>What I work with</h2>
+      </div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-col">
+        <h4>Machine Learning</h4>
+        <ul>
+          <li>Python</li>
+          <li>TensorFlow / Keras</li>
+          <li>Deep Learning</li>
+          <li>Computer Vision</li>
+          <li>NLP</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h4>Mobile</h4>
+        <ul>
+          <li>Flutter</li>
+          <li>Dart</li>
+          <li>On-device ML (TFLite)</li>
+          <li>Sensor &amp; camera APIs</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h4>Web &amp; Design</h4>
+        <ul>
+          <li>JavaScript</li>
+          <li>HTML5 &amp; CSS3</li>
+          <li>Figma / UI &amp; UX</li>
+          <li>Git &amp; GitHub</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">About</p>
+        <h2>Background</h2>
+      </div>
+    </div>
+    <div class="about-grid">
+      <div class="about">
+        <p>I'm a Computer Science engineer who likes the part of machine learning that most people skip: getting a model to actually run for a real user. Most of my work lives where ML meets mobile — training a model, shrinking it, and shipping it inside a Flutter app that runs offline on a phone.</p>
+        <p>I'm Google-certified and have completed Machine Learning and NLP specializations through Coursera. I'm currently looking for internships and junior roles where I can build applied ML into real products.</p>
+      </div>
+      <div class="edu">
+        <div class="edu-item">
+          <div class="role">B.Tech, Computer Science</div>
+          <div class="meta">Lovely Professional University, Punjab · 2024</div>
+        </div>
+        <div class="edu-item">
+          <div class="role">ML &amp; NLP Specializations</div>
+          <div class="meta">Coursera · Certified</div>
+        </div>
+        <div class="edu-item">
+          <div class="role">UI/UX Design with Figma</div>
+          <div class="meta">Certified</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <p class="eyebrow">Get in touch</p>
+    <h2>Let's build something that ships.</h2>
+    <div class="cta-row">
+      <!-- EDIT: replace with your real email -->
+      <a class="btn primary" href="mailto:your-email@example.com">Email me →</a>
+      <a class="btn ghost" href="https://github.com/Akram23679" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/akram-ali-7568ak/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <p class="spec"><b>Akram Ali</b> <span class="sep">·</span> ML + Mobile Engineer</p>
+    <p class="spec">Built with HTML &amp; CSS <span class="sep">·</span> 2026</p>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var btn = document.getElementById('themeToggle');
+    if(!btn) return;
+    btn.addEventListener('click', function(){
+      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch(e){}
+    });
+  })();
+</script>
+
+</body>
+</html>
